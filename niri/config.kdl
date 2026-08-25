@@ -106,6 +106,16 @@ input {
     position x=1280 y=0
 }
 
+// External 4K monitor (Philips 279P1) forced to 1440p@60 instead of the
+// auto-picked 2160p@30: the link only offers 4K at 30Hz, and the weak
+// Intel UHD 620 iGPU struggles compositing a full 4K framebuffer anyway.
+// 1440p60 gives the same logical size (was 4K at scale 1.5) with half the
+// pixels to push and double the refresh rate.
+output "DP-1" {
+    mode "2560x1440@59.951"
+    scale 1.1
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -366,11 +376,7 @@ window-rule {
     draw-border-with-background false
 }
 
-// Make Alacritty floating for free resize
-window-rule {
-    match app-id="^Alacritty$"
-    open-floating true
-}
+// Alacritty no longer opened floating; now tiled (fixed) by default.
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
@@ -667,3 +673,6 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+include "./noctalia.kdl"
+
